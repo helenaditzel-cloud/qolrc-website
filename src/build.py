@@ -260,6 +260,7 @@ def about(lang):
     <ul class="grid grid-3">{cards}</ul>
   </div>
 </section>
+{collab_section(lang, "about", compact=True)}
 <section class="quote-band">
   <div class="wrap quote-inner">
     <img class="quote-photo" src="{up}assets/img/photos/divider.jpg" alt=""  width="1400" height="787">
@@ -625,6 +626,61 @@ def sponsors_section(lang, up):
 </section>"""
 
 
+def collab_section(lang, page, compact=False, tint=False):
+    """Collaboration map (assets/js/collab-map.js). Data comes from MAP_COUNTRIES, STUDIES and MAP_EXTRA."""
+    import json
+    d = depth_of(page, lang)
+    up = "../" * d
+    T = C.COLLAB
+    studies = []
+    for s in list(C.STUDIES) + list(C.MAP_EXTRA):
+        if not s.get("countries"):
+            continue
+        title = t(s["title"], lang)
+        short = t(s["short"], lang) if s.get("short") else title.split(":")[0]
+        link, label = s.get("link", ""), s.get("link_label", "")
+        if not link and s.get("nct"):
+            link, label = "https://clinicaltrials.gov/study/" + s["nct"], s["nct"]
+        studies.append({"t": title, "s": short, "r": t(s.get("role", {"en": "", "da": ""}), lang),
+                        "c": s["countries"], "l": link, "ll": label})
+    data = {
+        "countries": {k: {"n": t(v["name"], lang), "ll": v["anchor"], "id": v["id"]} for k, v in C.MAP_COUNTRIES.items()},
+        "studies": studies,
+        "text": {k: t(v, lang) for k, v in T.items()},
+    }
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    fig = f"""<div class="collab-map"><svg role="img" aria-label="{esc(t(T['map_label'], lang))}"></svg>
+      <p class="collab-loading">{esc(t(T['loading'], lang))}</p><div class="collab-tip" hidden></div></div>"""
+    scripts = f"""<script src="{up}assets/js/vendor/d3-array.min.js" defer></script>
+<script src="{up}assets/js/vendor/d3-geo.min.js" defer></script>
+<script src="{up}assets/js/vendor/topojson-client.min.js" defer></script>
+<script src="{up}assets/js/collab-map.js" defer></script>"""
+    if compact:
+        inner = f"""<div class="wrap collab-teaser">
+    <div class="prose">
+      <h2>{esc(t(T['heading'], lang))}</h2>
+      <p>{esc(t(T['home_intro'], lang))}</p>
+      <p><a class="button" href="{url('partners', lang, d)}">{esc(t(T['home_link'], lang))} &rarr;</a></p>
+    </div>
+    {fig}
+  </div>"""
+    else:
+        inner = f"""<div class="wrap">
+    <h2 class="section-title">{esc(t(T['heading'], lang))}</h2>
+    <p class="collab-intro">{esc(t(T['intro'], lang))}</p>
+    <div class="collab-grid">
+      {fig}
+      <aside class="collab-panel" aria-live="polite"></aside>
+    </div>
+    <div class="collab-chips" role="group" aria-label="{esc(t(T['filter'], lang))}"></div>
+  </div>"""
+    return f"""<section class="section{' section-tint' if tint else ''} collab{' collab-compact' if compact else ''}" data-shapes="{up}assets/data/world.json">
+  {inner}
+  <script type="application/json" class="collab-data">{payload}</script>
+</section>
+{scripts}"""
+
+
 def partners(lang):
     cards = []
     for p in C.PARTNERS:
@@ -636,7 +692,7 @@ def partners(lang):
   <p>{esc(t(p['text'], lang))}</p>
   {link}
 </li>""")
-    body = page_header("partners", nav_label("partners", lang), C.PARTNERS_INTRO, lang) + f"""
+    body = page_header("partners", nav_label("partners", lang), C.PARTNERS_INTRO, lang) + collab_section(lang, "partners", tint=True) + f"""
 <section class="section">
   <div class="wrap">
     <ul class="grid grid-3">{''.join(cards)}</ul>

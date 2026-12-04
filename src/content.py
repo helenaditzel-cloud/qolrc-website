@@ -139,6 +139,7 @@ STUDY_GROUPS = [
 ]
 
 STUDIES = [{'group': 'nmsg',
+  'countries': ['DK', 'NO'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'REST: isatuximab with minimal dexamethasone', 'da': 'REST: isatuximab med minimal dexamethason'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': 'NCT04939844',
@@ -148,6 +149,7 @@ STUDIES = [{'group': 'nmsg',
                  'tåle stamcellebehandling.'},
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'}},
  {'group': 'nmsg',
+  'countries': ['DK', 'NO', 'EE'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'SABLe: selinexor in newly diagnosed myeloma', 'da': 'SABLe: selinexor ved nydiagnosticeret myelomatose'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': 'NCT04717700',
@@ -156,7 +158,8 @@ STUDIES = [{'group': 'nmsg',
            'da': 'Et fase 2-studie af selinexor med skiftevis bortezomib eller lenalidomid plus dexamethason hos nydiagnosticerede patienter, der ikke kan '
                  'tåle stamcellebehandling.'},
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'}},
- {'title': {'en': 'REMNANT: quality of life in MRD-guided myeloma treatment', 'da': 'REMNANT: livskvalitet ved MRD-styret myelomatosebehandling'},
+ {'countries': ['NO', 'DK'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
+  'title': {'en': 'REMNANT: quality of life in MRD-guided myeloma treatment', 'da': 'REMNANT: livskvalitet ved MRD-styret myelomatosebehandling'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': 'NCT04513639',
   'text': {'en': 'A Nordic randomized trial in newly diagnosed multiple myeloma, led by Oslo University Hospital, in which treatment is guided by measurable '
@@ -168,6 +171,7 @@ STUDIES = [{'group': 'nmsg',
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'},
   'group': 'nmsg'},
  {'group': 'nmsg',
+  'countries': ['DK', 'NO', 'EE'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'SHIELD: subcutaneous immunoglobulin against early infections in multiple myeloma',
             'da': 'SHIELD: subkutant immunglobulin mod tidlige infektioner ved myelomatose'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
@@ -179,7 +183,9 @@ STUDIES = [{'group': 'nmsg',
                  'dødelighed sammenlignet med standard infektionsprofylakse hos patienter med nydiagnosticeret myelomatose, som ikke kan tilbydes '
                  'stamcelletransplantation. Livskvaliteten måles gentagne gange gennem det første behandlingsår.'},
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'}},
- {'title': {'en': 'Patient-reported outcomes in the Nordic IRd trial', 'da': 'Patientrapporterede oplysninger i det nordiske IRd-forsøg'},
+ {'countries': ['DK', 'FI', 'SE', 'NO', 'LT'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
+  'short': {'en': 'Nordic IRd', 'da': 'Nordisk IRd'},
+  'title': {'en': 'Patient-reported outcomes in the Nordic IRd trial', 'da': 'Patientrapporterede oplysninger i det nordiske IRd-forsøg'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': 'NCT03376672',
   'text': {'en': 'Analysis of quality of life, myeloma-specific symptoms and peripheral neuropathy in a Nordic Myeloma Study Group phase 2 trial in newly '
@@ -189,6 +195,7 @@ STUDIES = [{'group': 'nmsg',
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'},
   'group': 'nmsg'},
  {'group': 'nmsg',
+  'countries': ['EE', 'DK', 'NO'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'TALTEC: talquetamab and teclistamab consolidation', 'da': 'TALTEC: konsolidering med talquetamab og teclistamab'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': 'NCT06505369',
@@ -198,6 +205,7 @@ STUDIES = [{'group': 'nmsg',
                  'patienter, der kan tåle højdosisbehandling, med måling af MRD-negativitet.'},
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'}},
  {'group': 'other',
+  'countries': ['DK'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'QoL-MM: quality of life in Danish patients with multiple myeloma', 'da': 'QoL-MM: livskvalitet hos danske patienter med myelomatose'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': 'NCT02892383',
@@ -207,6 +215,7 @@ STUDIES = [{'group': 'nmsg',
                  'med patientrapporterede oplysninger i to år uden for kliniske forsøg.'},
   'role': {'en': 'Sponsor and study lead', 'da': 'Sponsor og studieledelse'}},
  {'group': 'other',
+  'countries': ['DK'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'DARA-PRO: quality of life with daratumumab in daily clinical practice',
             'da': 'DARA-PRO: livskvalitet ved behandling med daratumumab i den daglige klinik'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
@@ -217,6 +226,7 @@ STUDIES = [{'group': 'nmsg',
                  'hos danske patienter fra QoL-MM-kohorten og patienter behandlet i POLLUX-forsøget.'},
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'}},
  {'group': 'other',
+  'countries': ['DK'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'IMPROVE: geriatric assessment in older patients with frailty and hematologic cancer',
             'da': 'IMPROVE: geriatrisk vurdering hos ældre, skrøbelige patienter med hæmatologisk kræft'},
   'disease': {'en': 'Hematologic cancer', 'da': 'Hæmatologisk kræft'},
@@ -230,6 +240,8 @@ STUDIES = [{'group': 'nmsg',
   'role': {'en': 'Sponsor and study lead (PI Henrik Frederiksen, PhD student Nina Andersen)',
            'da': 'Sponsor og studieledelse (forsøgsansvarlig Henrik Frederiksen, ph.d.-studerende Nina Andersen)'}},
  {'group': 'other',
+  'countries': [],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
+  'short': {'en': 'QLQ-MY20 revision', 'da': 'Revision af QLQ-MY20'},
   'title': {'en': 'Revision of the EORTC QLQ-MY20', 'da': 'Revision af EORTC QLQ-MY20'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': '',
@@ -239,6 +251,7 @@ STUDIES = [{'group': 'nmsg',
                  'myelomatosebehandling. TODO(Tjek beskrivelsen.)'},
   'role': {'en': '', 'da': ''}},
  {'group': 'early',
+  'countries': [],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
   'title': {'en': 'ISOLDE', 'da': 'ISOLDE'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': '',
@@ -248,7 +261,9 @@ STUDIES = [{'group': 'nmsg',
            'da': 'Et investigatorinitieret, enkeltarmet, åbent multicenter fase 2-studie af isatuximab, iberdomid og begrænset bortezomib hos patienter '
                  'med nydiagnosticeret myelomatose, som ikke kan tilbydes højdosis melphalan med autolog stamcelletransplantation.'},
   'role': {'en': 'Quality of life data, design, management and analysis (NMSG core facility)', 'da': 'Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)'}},
- {'title': {'en': 'Validation of the Steroid Symptom Questionnaire in ITP and AIHA', 'da': 'Validering af Steroid Symptom Questionnaire ved ITP og AIHA'},
+ {'countries': ['DK', 'NO', 'SE', 'GB'],  # partner countries shown on the collaboration map (codes in MAP_COUNTRIES)
+  'short': {'en': 'SSQ in ITP and AIHA', 'da': 'SSQ ved ITP og AIHA'},
+  'title': {'en': 'Validation of the Steroid Symptom Questionnaire in ITP and AIHA', 'da': 'Validering af Steroid Symptom Questionnaire ved ITP og AIHA'},
   'disease': {'en': 'Autoimmune cytopenias', 'da': 'Autoimmune cytopenier'},
   'nct': '',
   'text': {'en': 'A multinational psychometric validation study of a questionnaire measuring symptoms related to corticosteroid treatment in patients with '
@@ -613,6 +628,53 @@ PUBLICATIONS = [
 PUBLICATIONS_EMPTY = {
     "en": "The publication list is being fetched from PubMed and will appear here shortly.",
     "da": "Publikationslisten hentes fra PubMed og vises her om lidt.",
+}
+
+
+# ---------------------------------------------------------------- Collaboration map
+# Countries a study involves are set with 'countries' in STUDIES above (empty list = not shown on the map).
+# Codes must exist in MAP_COUNTRIES. "anchor" is where the dot sits: [latitude, longitude].
+MAP_COUNTRIES = {
+    "DK": {"name": {"en": "Denmark", "da": "Danmark"}, "anchor": [55.40, 10.39], "id": "208"},
+    "NO": {"name": {"en": "Norway", "da": "Norge"}, "anchor": [59.91, 10.75], "id": "578"},
+    "SE": {"name": {"en": "Sweden", "da": "Sverige"}, "anchor": [59.33, 18.07], "id": "752"},
+    "FI": {"name": {"en": "Finland", "da": "Finland"}, "anchor": [60.17, 24.94], "id": "246"},
+    "EE": {"name": {"en": "Estonia", "da": "Estland"}, "anchor": [59.44, 24.75], "id": "233"},
+    "LT": {"name": {"en": "Lithuania", "da": "Litauen"}, "anchor": [54.69, 25.28], "id": "440"},
+    "GB": {"name": {"en": "United Kingdom", "da": "Storbritannien"}, "anchor": [51.51, -0.13], "id": "826"},
+    "AU": {"name": {"en": "Australia", "da": "Australien"}, "anchor": [-33.87, 151.21], "id": "036"},
+}
+
+# Collaborations that are not in STUDIES (for example a joint publication).
+MAP_EXTRA = [
+    {"title": {"en": "SSQ-MM: Danish and Norwegian translation and validation",
+               "da": "SSQ-MM: dansk og norsk oversættelse og validering"},
+     "short": {"en": "SSQ-MM", "da": "SSQ-MM"},
+     "role": {"en": "Joint work with the University of Sydney, where the questionnaire was developed",
+              "da": "Samarbejde med University of Sydney, hvor spørgeskemaet blev udviklet"},
+     "countries": ["DK", "NO", "AU"],
+     "link": "https://doi.org/10.1007/s11136-026-04415-5", "link_label": "Qual Life Res 2026"},
+]
+
+COLLAB = {
+    "heading": {"en": "International collaboration", "da": "Internationalt samarbejde"},
+    "intro": {"en": "We run studies with hospitals, universities and study groups across the Nordic countries, the United Kingdom and Australia. Hover over or tap a highlighted country to see our joint studies.",
+              "da": "Vi gennemfører studier sammen med hospitaler, universiteter og studiegrupper i Norden, Storbritannien og Australien. Hold musen over eller tryk på et fremhævet land for at se vores fælles studier."},
+    "home_intro": {"en": "Most of our studies are run together with partners in the Nordic countries, and we also work with the United Kingdom and Australia.",
+                   "da": "De fleste af vores studier gennemføres sammen med partnere i Norden, og vi samarbejder også med Storbritannien og Australien."},
+    "home_link": {"en": "See all collaborations", "da": "Se alle samarbejder"},
+    "summary": {"en": "{n} partner countries across {s} international studies", "da": "{n} partnerlande i {s} internationale studier"},
+    "summary_text": {"en": "Most of our collaboration runs through the Nordic Myeloma Study Group. Choose a country on the map to see the studies we share with it.",
+                     "da": "Det meste af vores samarbejde foregår gennem Nordic Myeloma Study Group. Vælg et land på kortet for at se de studier, vi deler."},
+    "study": {"en": "study", "da": "studie"},
+    "studies": {"en": "studies", "da": "studier"},
+    "home_base": {"en": "home of QoLRC in Odense", "da": "QoLRC's hjemsted i Odense"},
+    "all": {"en": "All countries", "da": "Alle lande"},
+    "filter": {"en": "Filter by study", "da": "Filtrér efter studie"},
+    "kicker_study": {"en": "Study", "da": "Studie"},
+    "map_label": {"en": "Map of QoLRC partner countries", "da": "Kort over QoLRC's partnerlande"},
+    "loading": {"en": "Loading map…", "da": "Indlæser kort…"},
+    "failed": {"en": "The map could not load.", "da": "Kortet kunne ikke indlæses."},
 }
 
 # ---------------------------------------------------------------- Partners
