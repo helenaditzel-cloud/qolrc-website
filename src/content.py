@@ -419,6 +419,9 @@ PATIENTS = {
          "text": {"en": "Help us write plain-language summaries so our findings reach patients and the public.",
                   "da": "Hjælper os med at skrive letforståelige resuméer, så vores resultater når ud til patienter og offentligheden."}},
     ],
+    # Quote band between "What a patient representative does" and "Who can take part" (written as QoLRC, not as a patient).
+    "quote": {"en": "Patients know what it is like to live with the disease. Their experience helps us ask the questions that matter.",
+              "da": "Patienter ved, hvordan det er at leve med sygdommen. Deres erfaringer hjælper os med at stille de spørgsmål, der betyder noget."},
     "who_heading": {"en": "Who can take part", "da": "Hvem kan være med"},
     "who": {
         "en": [

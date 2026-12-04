@@ -387,3 +387,15 @@ img.portrait { filter: grayscale(1) contrast(1.05); }
 .photo-scene .lead-dark { color: #eef4f9; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
 .photo-scene .card { box-shadow: 0 14px 36px rgba(4,24,44,.35); }
 .photo-scene .grid, .photo-scene .inst-grid { align-items: stretch; }
+
+/* ---------------------------------------------------------------- Quote band, mirrored (photo left, quote right): Patient involvement */
+.quote-band-flip { padding: 3.5rem 0; }
+.quote-band-flip .quote-inner { grid-template-columns: 4fr 8fr; }
+.quote-band-flip .quote-photo { grid-column: 1; aspect-ratio: 3 / 4; object-position: 50% 0%; }
+.quote-band-flip .quote-text { justify-self: end; max-width: 66%; padding-right: 0; padding-left: 3rem; }
+@media (max-width: 760px) {
+  .quote-band-flip { padding: 3rem 0; }
+  .quote-band-flip .quote-inner { grid-template-columns: 1fr; }
+  .quote-band-flip .quote-photo { width: 78%; justify-self: center; }
+  .quote-band-flip .quote-text { justify-self: stretch; max-width: none; padding: 0 .5rem; }
+}

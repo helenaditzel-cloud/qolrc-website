@@ -396,7 +396,7 @@ def pro(lang):
     <div class="grid grid-2 inst-grid">{''.join(groups)}</div>
   </div>
 </section>
-<section class="section photo-scene">
+<section class="section section-tint">
   <div class="wrap">
     <h2 class="section-title">{esc(t(P['advice_heading'], lang))}</h2>
     <ul class="grid grid-2">{adv}</ul>
@@ -453,6 +453,12 @@ def patients(lang):
   <div class="wrap">
     <h2 class="section-title">{esc(t(P['tasks_heading'], lang))}</h2>
     <ul class="grid grid-2">{tasks}</ul>
+  </div>
+</section>
+<section class="quote-band quote-band-flip">
+  <div class="wrap quote-inner">
+    <img class="quote-photo" src="{"../" * d}assets/img/photos/involve.jpg" alt="" width="918" height="1224" loading="lazy">
+    <blockquote class="quote-text"><p>{esc(t(P['quote'], lang))}</p></blockquote>
   </div>
 </section>
 <section class="section">
