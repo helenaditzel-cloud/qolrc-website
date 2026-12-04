@@ -62,7 +62,7 @@
     <p class="lead">Udvalgte igangværende studier og studier i tidlig fase, som QoLRC leder eller deltager i.</p>
   </div>
 </section>
-<section class="section">
+<section class="section studies-scene">
   <div class="wrap"><h2 class="section-title study-group">Studier i Nordic Myeloma Study Group (NMSG)</h2>
 <ul class="grid grid-2 study-grid"><li class="card study">
   <p class="tags"><span class="tag">Myelomatose</span><a class="tag tag-link" href="https://clinicaltrials.gov/study/NCT04939844">ClinicalTrials.gov: NCT04939844</a></p>
@@ -80,7 +80,7 @@
   <p>Et nordisk randomiseret forsøg ved nydiagnosticeret myelomatose, ledet af Oslo universitetssykehus, hvor behandlingen styres af målbar restsygdom. QoLRC leder det danske arbejde med helbredsrelateret livskvalitet, herunder de statistiske analyseplaner for livskvalitetsdelen.</p>
   <p class="meta"><strong>Vores rolle:</strong> Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)</p>
 </li><li class="card study">
-  <p class="tags"><span class="tag">Myelomatose</span></p>
+  <p class="tags"><span class="tag">Myelomatose</span> <a class="tag tag-link" href="https://euclinicaltrials.eu/ctis-public/view/2023-505053-40-00">EU CT: 2023-505053-40-00</a></p>
   <h3>SHIELD: subkutant immunglobulin mod tidlige infektioner ved myelomatose</h3>
   <p>Et randomiseret fase 2-forsøg (NMSG 32/23), der undersøger, om forebyggende subkutant immunglobulin mindsker infektioner og tidlig dødelighed sammenlignet med standard infektionsprofylakse hos patienter med nydiagnosticeret myelomatose, som ikke kan tilbydes stamcelletransplantation. Livskvaliteten måles gentagne gange gennem det første behandlingsår.</p>
   <p class="meta"><strong>Vores rolle:</strong> Livskvalitetsdata: design, datahåndtering og analyse (NMSG core facility)</p>
@@ -128,6 +128,17 @@
   <p class="meta"><strong>Vores rolle:</strong> Forsøgsansvarlig</p>
 </li></ul></div>
 </section>
+<script>
+(function () {
+  var cards = document.querySelectorAll('.studies-scene .study');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cards.forEach(function (c) { c.classList.add('float-in'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">

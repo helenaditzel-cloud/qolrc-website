@@ -37,6 +37,8 @@ UI = {
     "useful_links": {"en": "Useful links", "da": "Nyttige links"},
     "photos": {"en": "Photos:", "da": "Fotos:"},
     "read_more": {"en": "Read more", "da": "Læs mere"},
+    "prev_news": {"en": "Earlier news", "da": "Tidligere nyheder"},
+    "next_news": {"en": "More news", "da": "Flere nyheder"},
     "pro_pubs": {"en": "PRO publications", "da": "PRO-publikationer"},
     "more_photos": {"en": "More photos", "da": "Flere billeder"},
     "no_news": {"en": "News will appear here.", "da": "Nyheder vises her."},
@@ -219,14 +221,47 @@ def about(lang):
         f'<li><span class="fig-value">{esc(f["value"])}</span><span class="fig-label">{esc(t(f["label"], lang))}</span></li>'
         for f in a["figures"]
     )
-    latest = sorted_news()[:3]
-    recent = (f"""<section class="section">
+    latest = sorted_news()[:9]
+    recent = (f"""<section class="section news-section">
   <div class="wrap">
     <div class="section-head"><h2 class="section-title">{UI['recent_events'][lang]}</h2>
       <a href="{url('news', lang, d)}">{UI['all_news'][lang]} &rarr;</a></div>
-    <ul class="grid grid-3 news-grid">{news_cards(latest, lang, up)}</ul>
+    <div class="news-carousel">
+      <button type="button" class="news-arrow news-prev" aria-label="{UI['prev_news'][lang]}" disabled><svg viewBox="0 0 60 170" aria-hidden="true"><path d="M46 12 L14 85 L46 158"/></svg></button>
+      <ul class="news-track">{news_cards(latest, lang, up, teaser=True)}</ul>
+      <button type="button" class="news-arrow news-next" aria-label="{UI['next_news'][lang]}"><svg viewBox="0 0 60 170" aria-hidden="true"><path d="M14 12 L46 85 L14 158"/></svg></button>
+    </div>
   </div>
-</section>""" if latest else "")
+</section>
+<script>
+(function () {{
+  document.querySelectorAll('.news-teaser').forEach(function (c) {{
+    var t = c.querySelector('.news-text'), m = c.querySelector('.news-more');
+    if (t && m && t.scrollHeight <= t.clientHeight + 1) m.hidden = true;
+  }});
+  var box = document.querySelector('.news-carousel');
+  if (!box) return;
+  var track = box.querySelector('.news-track'), prev = box.querySelector('.news-prev'), next = box.querySelector('.news-next');
+  var step = function () {{ var c = track.querySelector('li'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; }};
+  var ends = function () {{
+    var max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max;
+    box.classList.toggle('news-static', max <= 0);
+  }};
+  // Hovering an arrow scrolls slowly in that direction; a click or tap moves one card.
+  var dir = 0, raf = 0;
+  var glide = function () {{ if (!dir) return; track.scrollLeft += dir * 4; ends(); raf = requestAnimationFrame(glide); }};
+  [[prev, -1], [next, 1]].forEach(function (p) {{
+    var b = p[0], d = p[1];
+    b.addEventListener('pointerenter', function (e) {{ if (e.pointerType !== 'mouse' || b.disabled) return; dir = d; track.classList.add('gliding'); cancelAnimationFrame(raf); raf = requestAnimationFrame(glide); }});
+    b.addEventListener('pointerleave', function () {{ dir = 0; cancelAnimationFrame(raf); track.classList.remove('gliding'); }});
+    b.addEventListener('click', function () {{ track.scrollBy({{ left: d * step(), behavior: 'smooth' }}); }});
+  }});
+  track.addEventListener('scroll', ends, {{ passive: true }});
+  new ResizeObserver(ends).observe(track);
+  ends();
+}})();
+</script>""" if latest else "")
     body = f"""<section class="hero" style="background-image:url('{hero_src}')">
   <div class="wrap">
     <div class="hero-panel">
@@ -254,20 +289,26 @@ def about(lang):
     </aside>
   </div>
 </section>
-<section class="section section-tint">
-  <div class="wrap">
-    <h2 class="section-title">{esc(t(a['themes_heading'], lang))}</h2>
-    <ul class="grid grid-3">{cards}</ul>
-  </div>
-</section>
-{collab_section(lang, "about", compact=True)}
 <section class="quote-band">
   <div class="wrap quote-inner">
     <img class="quote-photo" src="{up}assets/img/photos/divider.jpg" alt=""  width="1400" height="787">
     <blockquote class="quote-text"><p>{esc(t(a['quote'], lang))}</p></blockquote>
   </div>
 </section>
+<section class="section section-tint">
+  <div class="wrap">
+    <h2 class="section-title">{esc(t(a['themes_heading'], lang))}</h2>
+    <ul class="grid grid-3">{cards}</ul>
+  </div>
+</section>
+<section class="slim-band">
+  <div class="wrap slim-inner">
+    <p class="slim-text">{esc(t(C.INVOLVE_BAND, lang))}</p>
+    <p class="slim-action"><a class="button button-accent" href="{url('patients', lang, d)}">{UI['become_rep'][lang]} &rarr;</a></p>
+  </div>
+</section>
 {recent}
+{collab_section(lang, "about", compact=True, tint=True)}
 <section class="band" style="background-image:{band_overlay}url('{band_src}')">
   <div class="wrap band-inner">
     <div>
@@ -289,6 +330,9 @@ def studies(lang):
             if s["nct"]:
                 reg = (f'<a class="tag tag-link" href="https://clinicaltrials.gov/study/{s["nct"]}">'
                        f'{UI["registry"][lang]}: {s["nct"]}</a>')
+            if s.get("euct"):
+                reg += (f' <a class="tag tag-link" href="https://euclinicaltrials.eu/ctis-public/view/{s["euct"]}">'
+                        f'EU CT: {s["euct"]}</a>')
             status = f'<span class="tag tag-status">{esc(t(s["status"], lang))}</span>' if s.get("status") else ""
             role = t(s.get("role", ""), lang) if s.get("role") else ""
             role_html = f'<p class="meta"><strong>{UI["our_role"][lang]}:</strong> {esc(role)}</p>' if role else ""
@@ -301,9 +345,20 @@ def studies(lang):
         sections.append(f"""<h2 class="section-title study-group">{esc(t(gtitle, lang))}</h2>
 <ul class="grid grid-2 study-grid">{''.join(items)}</ul>""")
     body = page_header("studies", nav_label("studies", lang), C.STUDIES_INTRO, lang) + f"""
-<section class="section">
+<section class="section studies-scene">
   <div class="wrap">{''.join(sections)}</div>
-</section>"""
+</section>
+<script>
+(function () {{
+  var cards = document.querySelectorAll('.studies-scene .study');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cards.forEach(function (c) {{ c.classList.add('float-in'); }});
+  var io = new IntersectionObserver(function (es) {{
+    es.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }});
+  }}, {{ rootMargin: '0px 0px -8% 0px' }});
+  cards.forEach(function (c) {{ io.observe(c); }});
+}})();
+</script>"""
     return layout("studies", lang, nav_label("studies", lang), body, t(C.STUDIES_INTRO, lang))
 
 
@@ -334,14 +389,14 @@ def pro(lang):
     collab = adv_cards(P["advice"][2:])
     links = "\n".join(f'<li><a href="{l["url"]}">{esc(l["name"])}</a></li>' for l in P["links"])
     body = page_header("pro", nav_label("pro", lang), P["intro"], lang) + f"""
-<section class="section">
+<section class="section photo-scene">
   <div class="wrap">
     <h2 class="section-title">{esc(t(P['instruments_heading'], lang))}</h2>
     <p class="lead-dark">{esc(t(P['instruments_note'], lang))}</p>
     <div class="grid grid-2 inst-grid">{''.join(groups)}</div>
   </div>
 </section>
-<section class="section section-tint">
+<section class="section photo-scene">
   <div class="wrap">
     <h2 class="section-title">{esc(t(P['advice_heading'], lang))}</h2>
     <ul class="grid grid-2">{adv}</ul>
@@ -422,11 +477,32 @@ def fmt_date(d, lang):
     return f"{MONTHS['en'][int(m) - 1]} {int(day)}, {y}"
 
 
-def news_cards(posts, lang, up):
+def news_id(n):
+    """Anchor id of a news item on the News page (date + first words of the English title)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", t(n["title"], "en").lower()).strip("-")[:40].strip("-")
+    return f"n-{n['date']}-{slug}"
+
+
+def news_cards(posts, lang, up, teaser=False):
+    """News cards. teaser=True (homepage): equal-height cards, text cut to a few lines,
+    and a Read more link to the item on the News page when the text is cut."""
     out = []
+    d_news = url("news", lang, up.count("../"))
     for n in posts:
         img = (f'<img class="news-img" src="{up}assets/img/news/{n["photo"]}" alt="" width="1200" height="900">'
                if n.get("photo") else "")
+        if teaser:
+            link = f'<p class="news-more"><a href="{d_news}#{news_id(n)}">{UI["read_more"][lang]} &rarr;</a></p>'
+            out.append(f"""<li class="card news-card news-teaser">
+  {img}
+  <div class="card-body">
+    <p class="news-date"><time datetime="{n['date']}">{fmt_date(n['date'], lang)}</time></p>
+    <h3>{esc(t(n['title'], lang))}</h3>
+    <p class="news-text">{esc(t(n['text'], lang))}</p>
+    {link}
+  </div>
+</li>""")
+            continue
         link = (f'<p><a href="{n["link"]}">{UI["read_more"][lang]} &rarr;</a></p>' if n.get("link") else "")
         gallery = ""
         if n.get("gallery"):
@@ -436,7 +512,7 @@ def news_cards(posts, lang, up):
                 for g in n["gallery"])
             gallery = f'<ul class="news-gallery" aria-label="{UI["more_photos"][lang]}">{items}</ul>'
         link = gallery + link
-        out.append(f"""<li class="card news-card">
+        out.append(f"""<li class="card news-card" id="{news_id(n)}">
   {img}
   <div class="card-body">
     <p class="news-date"><time datetime="{n['date']}">{fmt_date(n['date'], lang)}</time></p>
@@ -641,6 +717,8 @@ def collab_section(lang, page, compact=False, tint=False):
         link, label = s.get("link", ""), s.get("link_label", "")
         if not link and s.get("nct"):
             link, label = "https://clinicaltrials.gov/study/" + s["nct"], s["nct"]
+        if not link and s.get("euct"):
+            link, label = "https://euclinicaltrials.eu/ctis-public/view/" + s["euct"], "EU CT " + s["euct"]
         studies.append({"t": title, "s": short, "r": t(s.get("role", {"en": "", "da": ""}), lang),
                         "c": s["countries"], "l": link, "ll": label})
     data = {

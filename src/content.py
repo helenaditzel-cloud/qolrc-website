@@ -89,15 +89,15 @@ ABOUT = {
         {
             "title": {"en": "Autoimmune cytopenias", "da": "Autoimmune cytopenier"},
             "text": {
-                "en": "Measuring the symptom burden of immune thrombocytopenia (ITP), autoimmune hemolytic anemia (AIHA) and their treatment, including corticosteroids.",
-                "da": "Måling af symptombyrden ved immun trombocytopeni (ITP), autoimmun hæmolytisk anæmi (AIHA) og deres behandling, herunder binyrebarkhormon.",
+                "en": "Measuring the patient-reported symptom burden of treatment for immune thrombocytopenia (ITP) and autoimmune hemolytic anemia (AIHA).",
+                "da": "Måling af den patientrapporterede symptombyrde ved behandling af immun trombocytopeni (ITP) og autoimmun hæmolytisk anæmi (AIHA).",
             },
         },
         {
             "title": {"en": "Older patients and frailty", "da": "Ældre patienter og skrøbelighed"},
             "text": {
-                "en": "Using geriatric screening tools such as the G8 to understand how frailty relates to treatment tolerance and outcomes in older patients with cancer.",
-                "da": "Brug af geriatriske screeningsværktøjer som G8 til at forstå sammenhængen mellem skrøbelighed, behandlingstolerance og forløb hos ældre patienter med kræft.",
+                "en": "Using geriatric screening tools and geriatric assessment to understand how frailty relates to treatment tolerance and outcomes in older patients with cancer.",
+                "da": "Brug af geriatriske screeningsværktøjer og geriatrisk vurdering til at forstå sammenhængen mellem skrøbelighed, behandlingstolerance og forløb hos ældre patienter med kræft.",
             },
         },
         {
@@ -111,8 +111,8 @@ ABOUT = {
     # Key figures shown in a band under the banner. Keep these accurate.
     "figures": [
         {"value": "2017", "label": {"en": "Year established", "da": "Etableret"}},
-        {"value": "12", "label": {"en": "Ongoing and early-phase studies", "da": "Igangværende studier og studier i tidlig fase"}},
         {"value": "6", "label": {"en": "Research areas", "da": "Forskningsområder"}},
+        {"value": "12", "label": {"en": "Ongoing and early-phase studies", "da": "Igangværende studier og studier i tidlig fase"}},
     ],
     "advice_heading": {"en": "Advice and collaboration", "da": "Rådgivning og samarbejde"},
     "advice_text": {
@@ -176,6 +176,7 @@ STUDIES = [{'group': 'nmsg',
             'da': 'SHIELD: subkutant immunglobulin mod tidlige infektioner ved myelomatose'},
   'disease': {'en': 'Multiple myeloma', 'da': 'Myelomatose'},
   'nct': '',
+  'euct': '2023-505053-40-00',  # EU Clinical Trials (CTIS) number
   'text': {'en': 'A randomized phase 2 trial (NMSG 32/23) testing whether preventive subcutaneous immunoglobulin reduces infections and early mortality '
                  'compared with standard infection prophylaxis in patients with newly diagnosed multiple myeloma who are not eligible for stem cell '
                  'transplantation. Quality of life is measured repeatedly during the first year of treatment.',
@@ -631,6 +632,10 @@ PUBLICATIONS_EMPTY = {
 }
 
 
+# Thin band on the homepage between "Our research" and "Recent events"
+INVOLVE_BAND = {"en": "Patients and relatives help shape our research.",
+                "da": "Patienter og pårørende er med til at forme vores forskning."}
+
 # ---------------------------------------------------------------- Collaboration map
 # Countries a study involves are set with 'countries' in STUDIES above (empty list = not shown on the map).
 # Codes must exist in MAP_COUNTRIES. "anchor" is where the dot sits: [latitude, longitude].
@@ -685,18 +690,6 @@ PARTNERS_INTRO = {
 
 PARTNERS = [
     {
-        "name": {"en": "Department of Hematology, Odense University Hospital", "da": "Hæmatologisk Afdeling, Odense Universitetshospital"},
-        "text": {"en": "Our home department.", "da": "Vores hjemafdeling."},
-        "url": "https://ouh.dk",
-        "country": {"en": "Denmark", "da": "Danmark"},
-    },
-    {
-        "name": {"en": "University of Southern Denmark", "da": "Syddansk Universitet"},
-        "text": {"en": "Academic affiliation.", "da": "Akademisk tilknytning."},
-        "url": "https://www.sdu.dk",
-        "country": {"en": "Denmark", "da": "Danmark"},
-    },
-    {
         "name": {"en": "Nordic Myeloma Study Group (NMSG)", "da": "Nordic Myeloma Study Group (NMSG)"},
         "text": {"en": "Collaborative group for clinical myeloma research in Norway, Sweden, Finland, Estonia, Iceland and Denmark. QoLRC is the group's core facility for quality of life research in clinical protocols.", "da": "Samarbejdsgruppe for klinisk myelomatoseforskning i Norge, Sverige, Finland, Estland, Island og Danmark. QoLRC er gruppens core facility for forskning i livskvalitet i kliniske protokoller."},
         "url": "https://www.nordicmyeloma.org/",
@@ -709,14 +702,34 @@ PARTNERS = [
         "country": {"en": "Nordic countries", "da": "Norden"},
     },
     {
+        "name": {"en": "NIHR-DK, the national hematological research network",
+                 "da": "NIHR-DK, det nationale hæmatologiske forskningsnetværk"},
+        "text": {"en": "National interdisciplinary research network in hematology for nurses, physiotherapists, dietitians, occupational therapists, biomedical scientists and physicians at the university hospitals in Copenhagen, Odense, Roskilde, Aalborg and Aarhus. Anne Møller Clausen is a member of the steering group.",
+                 "da": "Nationalt tværfagligt forskningsnetværk i hæmatologi for sygeplejersker, fysioterapeuter, diætister, ergoterapeuter, bioanalytikere og læger på universitetshospitalerne i København, Odense, Roskilde, Aalborg og Aarhus. Anne Møller Clausen er medlem af styregruppen."},
+        "url": "https://www.dccc.dk/projekter--netvark/nationalt-tvarfagligt-hamatologisk-forskningsnetvark-i-danmark/",
+        "country": {"en": "Denmark", "da": "Danmark"},
+    },
+    {
+        "name": {"en": "Department of Hematology, Odense University Hospital", "da": "Hæmatologisk Afdeling, Odense Universitetshospital"},
+        "text": {"en": "Our home department.", "da": "Vores hjemafdeling."},
+        "url": "https://ouh.dk",
+        "country": {"en": "Denmark", "da": "Danmark"},
+    },
+    {
+        "name": {"en": "University of Southern Denmark", "da": "Syddansk Universitet"},
+        "text": {"en": "Academic affiliation.", "da": "Akademisk tilknytning."},
+        "url": "https://www.sdu.dk",
+        "country": {"en": "Denmark", "da": "Danmark"},
+    },
+    {
         "name": {"en": "OPEN, Open Patient data Explorative Network", "da": "OPEN, Open Patient data Explorative Network"},
         "text": {"en": "Data management and biostatistics, including our collaboration with Professor Sören Möller, Department of Public Health, University of Southern Denmark.", "da": "Datahåndtering og biostatistik, herunder vores samarbejde med professor Sören Möller, Institut for Sundhedstjenesteforskning, Syddansk Universitet."},
-        "url": "",
+        "url": "https://www.sdu.dk/en/forskning/open",
         "country": {"en": "Denmark", "da": "Danmark"},
     },
 ]
 
-SPONSORS_HEADING = {"en": "Our funders", "da": "Vores bevillingsgivere"}
+SPONSORS_HEADING = {"en": "Our sponsors", "da": "Vores sponsorer"}
 SPONSORS_INTRO = {"en": "Our research is made possible by grants from these foundations and organizations.",
                   "da": "Vores forskning er muliggjort af bevillinger fra disse fonde og organisationer."}
 # logo: file name in assets/img/sponsors/ (PNG or SVG). Without a logo file the name is shown instead.
