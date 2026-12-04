@@ -9,6 +9,7 @@ Informational website for the Quality of Life Research Center (QoLRC), Departmen
 python3 src/build.py
 ```
 
+- Collaboration map (Partners page and homepage): set `'countries'` on each study in `STUDIES`, and add countries in `MAP_COUNTRIES` or other joint work in `MAP_EXTRA` (all in `src/content.py`). The map code is `assets/js/collab-map.js`; its libraries are self-hosted in `assets/js/vendor/` and the map shapes in `assets/data/world.json`.
 - Styles are in `assets/style.css`. Photos go in `assets/img/`.
 - Text marked `TODO(...)` shows on the site as a yellow "To do" note until it is filled in.
 - News & events: add a photo to `assets/img/news/` and a post at the top of `NEWS` in `src/content.py`. The three newest posts also appear on the homepage.
