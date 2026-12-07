@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "author_match": {
   "Helena Møgelbjerg Ditzel": [
    "^Ditzel HM$"
@@ -28,6 +28,30 @@
   ]
  },
  "publications": [
+  {
+   "pmid": "43140966",
+   "year": 2026,
+   "sortdate": "2026/11/16",
+   "title": "Living with Chronic Cancer and Reflections on Treatment: Perspectives from Patients with Follicular Lymphoma.",
+   "authors": [
+    "Jørgensen JB",
+    "Nielsen LK",
+    "Hamaker O",
+    "Gade IL",
+    "Durani U",
+    "El-Galaly TC",
+    "Mejdahl CT"
+   ],
+   "journal": "J Patient Exp",
+   "volume": "13",
+   "issue": "",
+   "pages": "23743735261501618",
+   "doi": "10.1177/23743735261501618",
+   "members": [
+    "Lene Kongsgaard Nielsen"
+   ],
+   "pro": false
+  },
   {
    "pmid": "42967255",
    "year": 2026,
@@ -244,6 +268,36 @@
     "Henrik Frederiksen"
    ],
    "pro": false
+  },
+  {
+   "pmid": "43114369",
+   "year": 2026,
+   "sortdate": "2026/09/09",
+   "title": "Tree-based structural equation model for assessing measurement invariance in patient-reported outcome measures.",
+   "authors": [
+    "Sajobi TT",
+    "Arimoro OI",
+    "Mayo NE",
+    "Sawatzky R",
+    "Nielsen LK",
+    "Sebille V",
+    "Liu J",
+    "Bohm E",
+    "Awosoga OA",
+    "Norris CM",
+    "Wilton SB",
+    "James MT",
+    "Lix LM"
+   ],
+   "journal": "Health Qual Life Outcomes",
+   "volume": "24",
+   "issue": "1",
+   "pages": "",
+   "doi": "10.1186/s12955-026-02583-z",
+   "members": [
+    "Lene Kongsgaard Nielsen"
+   ],
+   "pro": true
   },
   {
    "pmid": "42581608",
