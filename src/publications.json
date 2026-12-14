@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "author_match": {
   "Helena Møgelbjerg Ditzel": [
    "^Ditzel HM$"
@@ -28,6 +28,119 @@
   ]
  },
  "publications": [
+  {
+   "pmid": "42896583",
+   "year": 2026,
+   "sortdate": "2026/12/22",
+   "title": "MRD-guided ibrutinib plus venetoclax improves quality of life in relapsed/refractory CLL: the HOVON 141/VISION trial results.",
+   "authors": [
+    "Eurelings LEM",
+    "Rotbain EC",
+    "Kersting S",
+    "van der Straten L",
+    "Enggaard L",
+    "Veldhuis GJ",
+    "Mous R",
+    "Poulsen CB",
+    "Frederiksen H",
+    "Janssen A",
+    "Schjødt I",
+    "Laterveer L",
+    "Ranti J",
+    "Brieghel C",
+    "Mattsson M",
+    "Bellido M",
+    "Tran HTT",
+    "Stege CAM",
+    "Nasserinejad K",
+    "Kater AP",
+    "Niemann CU",
+    "Levin MD"
+   ],
+   "journal": "Blood Adv",
+   "volume": "10",
+   "issue": "24",
+   "pages": "8143-8147",
+   "doi": "10.1182/bloodadvances.2025019500",
+   "members": [
+    "Henrik Frederiksen"
+   ],
+   "pro": true
+  },
+  {
+   "pmid": "43171742",
+   "year": 2026,
+   "sortdate": "2026/12/11",
+   "title": "Nationwide multidisciplinary evaluation integrating whole-genome sequencing in hereditary red blood cell disorders.",
+   "authors": [
+    "Doeven T",
+    "Helby J",
+    "Hasle H",
+    "Hoffmann MH",
+    "Bendtsen SK",
+    "Haseli K",
+    "Dziegiel MH",
+    "Sjö LD",
+    "Frederiksen H",
+    "Hansen DL",
+    "Petersen MA",
+    "van Kooten Niekerk PB",
+    "El Fassi D",
+    "Rathe M",
+    "Winther-Larsen A",
+    "Toft N",
+    "Carlsen SBIS",
+    "Jensen LH",
+    "Rasmussen AØ",
+    "Eidesgaard AC",
+    "Scott EAH",
+    "Rossing M",
+    "van Wijk R",
+    "Petersen JB",
+    "van Beers EJ",
+    "Glenthøj A"
+   ],
+   "journal": "Blood Adv",
+   "volume": "",
+   "issue": "",
+   "pages": "",
+   "doi": "10.1182/bloodadvances.2026020777",
+   "members": [
+    "Henrik Frederiksen"
+   ],
+   "pro": false
+  },
+  {
+   "pmid": "43162076",
+   "year": 2026,
+   "sortdate": "2026/12/09",
+   "title": "Long-term safety outcomes of romiplostim therapy in Denmark, Norway and Sweden: A cohort study of patients with chronic immune thrombocytopenia.",
+   "authors": [
+    "Christiansen CF",
+    "Risbo N",
+    "Ghanima W",
+    "Linder M",
+    "Bahmanyar S",
+    "Frederiksen H",
+    "Stryker S",
+    "Sundström C",
+    "Spetalen S",
+    "Jensen LL",
+    "Schoonen M",
+    "Haque G",
+    "Nørgaard M",
+    "Sørensen HT"
+   ],
+   "journal": "Br J Haematol",
+   "volume": "",
+   "issue": "",
+   "pages": "",
+   "doi": "10.1111/bjh.71022",
+   "members": [
+    "Henrik Frederiksen"
+   ],
+   "pro": false
+  },
   {
    "pmid": "43140966",
    "year": 2026,
@@ -130,45 +243,6 @@
     "Henrik Frederiksen"
    ],
    "pro": false
-  },
-  {
-   "pmid": "42896583",
-   "year": 2026,
-   "sortdate": "2026/10/19",
-   "title": "MRD-guided ibrutinib plus venetoclax improves quality of life in relapsed/refractory CLL: HOVON 141/VISION trial results.",
-   "authors": [
-    "Eurelings LEM",
-    "Curovic Rotbain E",
-    "Kersting S",
-    "Van Der Straten L",
-    "Enggaard L",
-    "Veldhuis GJ",
-    "Mous R",
-    "Bjørn Poulsen C",
-    "Frederiksen H",
-    "Janssens AM",
-    "Schjødt I",
-    "Laterveer L",
-    "Ranti J",
-    "Brieghel C",
-    "Mattsson M",
-    "Bellido M",
-    "Tran HTTTT",
-    "Stege CAM",
-    "Nasserinejad K",
-    "Kater AP",
-    "Niemann CU",
-    "Levin MD"
-   ],
-   "journal": "Blood Adv",
-   "volume": "",
-   "issue": "",
-   "pages": "",
-   "doi": "10.1182/bloodadvances.2025019500",
-   "members": [
-    "Henrik Frederiksen"
-   ],
-   "pro": true
   },
   {
    "pmid": "42880361",
